@@ -1,0 +1,22 @@
+---
+# One required check per repo: "CI passed" (DEV-3768). Waits for every other
+# pull request job on the same commit; see ci-passed.yml in
+# novoserve/github-workflows. Keep the job id `ci`: the branch rules in
+# novoserve/admin require the check "ci / CI passed".
+name: ✅ CI passed
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+
+permissions: { }
+
+jobs:
+  ci:
+    permissions:
+      contents: read
+      checks: read
+      actions: read
+    uses: novoserve/github-workflows/.github/workflows/ci-passed.yml@main
